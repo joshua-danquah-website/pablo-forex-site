@@ -1,0 +1,20 @@
+// script.js - minimal interactivity
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const navToggle = document.getElementById('navToggle');
+navToggle && navToggle.addEventListener('click', () => {
+  const nav = document.querySelector('.nav ul');
+  if (!nav) return;
+  if (nav.style.display === 'flex') nav.style.display = 'none';
+  else nav.style.display = 'flex';
+});
+
+// Simple contact form handler (client-only)
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Thank you! Message sent (demo). Replace this with real backend integration.');
+    contactForm.reset();
+  });
+}
